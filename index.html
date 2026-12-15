@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DT Conteúdo | Artes e Reels para redes sociais</title>
+<meta name="description" content="Projeto demonstrativo de portfólio de artes e Reels para redes sociais, com exemplos fictícios por nicho.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<style>
+:root{
+  --ink:#141310;--paper:#f2eee3;--paper2:#e9e2d0;--muted:#6b665a;
+  --accent:#d94f26;--accent-soft:#f6d9c8;--accent-ink:#ffffff;
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:"Space Grotesk",system-ui,sans-serif;background:var(--paper);color:var(--ink);transition:background .4s}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:clamp(16px,4vw,36px)}
+section[id]{scroll-margin-top:20px}
+.topnav{display:flex;gap:18px;flex-wrap:wrap}
+.topnav a{color:var(--ink);text-decoration:none;font-weight:700;font-size:14px;border-bottom:3px solid transparent;padding-bottom:2px}
+.topnav a:hover{border-color:var(--accent)}
+.display{font-family:"Archivo Black",sans-serif;text-transform:uppercase;line-height:.98;letter-spacing:-.5px}
+.topbar{border-bottom:2px solid var(--ink)}
+.topbar-in{display:flex;justify-content:space-between;align-items:center;gap:14px;padding-top:16px;padding-bottom:16px;flex-wrap:wrap}
+.brand{font-family:"Archivo Black",sans-serif;font-size:20px;text-transform:uppercase}
+.brand span{color:var(--accent);transition:color .4s}
+.demo-tag{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;border:2px solid var(--ink);padding:7px 12px;border-radius:99px}
+.hero{padding-top:clamp(40px,7vw,80px);padding-bottom:clamp(28px,4vw,44px)}
+.hero h1{font-size:clamp(42px,8vw,96px);margin:16px 0 20px}
+.hero h1 .outline{color:transparent;-webkit-text-stroke:2px var(--ink)}
+.hero h1 .hl{background:var(--accent);color:var(--accent-ink);padding:0 14px;transition:background .4s,color .4s}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+.hero p{font-size:18px;line-height:1.65;color:var(--muted);max-width:600px;margin:0}
+.marquee{border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);overflow:hidden;padding:12px 0;background:var(--paper2)}
+.marquee-track{display:flex;gap:44px;padding-right:44px;white-space:nowrap;font-family:"Archivo Black",sans-serif;text-transform:uppercase;font-size:15px;width:max-content;animation:slide 26s linear infinite}
+.marquee-track span i{font-style:normal;color:var(--accent);transition:color .4s}
+@keyframes slide{to{transform:translateX(-50%)}}
+section{padding-top:clamp(40px,6vw,68px);padding-bottom:clamp(40px,6vw,68px)}
+h2.display{font-size:clamp(30px,5vw,52px);margin:12px 0 14px}
+.section-sub{color:var(--muted);line-height:1.65;max-width:640px;margin:0 0 28px}
+.niche-bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:30px}
+.niche-bar button{border:2px solid var(--ink);background:transparent;font-family:inherit;font-weight:700;font-size:14px;padding:11px 18px;border-radius:99px;cursor:pointer;color:var(--ink);transition:.25s}
+.niche-bar button:hover{transform:translateY(-2px)}
+.niche-bar button.on{background:var(--ink);color:var(--paper)}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.art{border:2px solid var(--ink);border-radius:20px;overflow:hidden;background:#fff;box-shadow:7px 7px 0 var(--ink);transition:transform .25s,box-shadow .25s}
+.art:hover{transform:translate(-3px,-3px);box-shadow:11px 11px 0 var(--ink)}
+.art-canvas{aspect-ratio:1/1;position:relative;overflow:hidden;padding:24px;display:flex;flex-direction:column;justify-content:space-between}
+.art-canvas .kicker{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.art-canvas .big{font-family:"Archivo Black",sans-serif;text-transform:uppercase;line-height:1.02}
+.art-canvas .foot{display:flex;justify-content:space-between;align-items:flex-end;font-size:12px;font-weight:700}
+.art-meta{padding:16px 18px;border-top:2px solid var(--ink);display:flex;justify-content:space-between;gap:12px;align-items:center;background:#fff}
+.art-meta strong{font-size:15px}.art-meta small{display:block;color:var(--muted);margin-top:3px;line-height:1.45}
+.chip{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--accent-soft);padding:6px 10px;border-radius:99px;white-space:nowrap;transition:background .4s}
+/* estilos das artes */
+.a1{background:var(--accent);color:var(--accent-ink);transition:background .4s,color .4s}
+.a1 .big{font-size:clamp(30px,3.4vw,42px)}
+.a1 .circle{position:absolute;width:220px;height:220px;border-radius:50%;border:26px solid rgba(255,255,255,.28);right:-70px;top:-70px}
+.a2{background:var(--ink);color:var(--paper)}
+.a2 .big{font-size:clamp(26px,3vw,36px)}
+.a2 .price{font-family:"Archivo Black",sans-serif;font-size:clamp(40px,4.6vw,58px);color:var(--accent);transition:color .4s;line-height:1}
+.a3{background:var(--paper2);color:var(--ink)}
+.a3 .big{font-size:clamp(26px,3vw,36px)}
+.a3 .stripes{position:absolute;inset:auto 0 0 0;height:64px;background:repeating-linear-gradient(45deg,var(--accent) 0 14px,transparent 14px 28px);opacity:.9;transition:background .4s}
+.a4{background:#fff;color:var(--ink)}
+.a4 .big{font-size:clamp(24px,2.8vw,34px)}
+.a4 .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.a4 .overlay{position:relative;background:var(--paper);border:2px solid var(--ink);border-radius:14px;padding:16px;margin-top:auto}
+.a5{background:var(--accent-soft);color:var(--ink);transition:background .4s}
+.a5 .big{font-size:clamp(26px,3vw,36px)}
+.a5 .dots{position:absolute;inset:0;background-image:radial-gradient(var(--accent) 2.2px,transparent 2.2px);background-size:22px 22px;opacity:.35}
+.a5>*{position:relative}
+.a6{background:var(--ink);color:var(--paper)}
+.a6 .big{font-size:clamp(28px,3.2vw,40px)}
+.a6 .big em{font-style:normal;color:var(--accent);transition:color .4s}
+.reels{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.reel{border:2px solid var(--ink);border-radius:22px;overflow:hidden;background:var(--ink);color:#fff;box-shadow:6px 6px 0 var(--paper2);cursor:pointer;position:relative;text-align:left;font-family:inherit;padding:0}
+.reel-screen{aspect-ratio:9/16;position:relative;padding:18px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.reel-screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.82}
+.reel-screen .shade{position:absolute;inset:0;background:rgba(10,10,8,.28)}
+.reel-screen .hook{position:relative;font-family:"Archivo Black",sans-serif;text-transform:uppercase;font-size:clamp(17px,1.8vw,22px);line-height:1.15}
+.reel-screen .cap{position:relative;font-size:12px;opacity:.9;margin-top:8px;line-height:1.5}
+.reel .play{position:absolute;top:14px;left:14px;width:42px;height:42px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-size:15px;transition:background .4s;z-index:2}
+.reel .bar{position:absolute;left:0;bottom:0;height:5px;background:var(--accent);width:0;transition:background .4s;z-index:2}
+.reel.playing .bar{animation:progress 6s linear forwards}
+@keyframes progress{from{width:0}to{width:100%}}
+.reel-meta{padding:13px 15px;font-size:13px;line-height:1.5;background:#fff;color:var(--ink);border-top:2px solid var(--ink)}
+.reel-meta strong{display:block}
+.packs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+.pack{border:2px solid var(--ink);border-radius:22px;padding:28px;background:#fff;display:flex;flex-direction:column}
+.pack.featured{background:var(--ink);color:var(--paper);box-shadow:9px 9px 0 var(--accent);transition:box-shadow .4s}
+.pack .tag{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);transition:color .4s}
+.pack h3{font-family:"Archivo Black",sans-serif;text-transform:uppercase;font-size:22px;margin:10px 0 8px;line-height:1.15}
+.pack .price{font-size:34px;font-weight:700;margin:12px 0 4px}
+.pack .price small{font-size:14px;color:var(--muted)}
+.pack.featured .price small{color:#b7b0a0}
+.pack ul{list-style:none;padding:0;margin:18px 0 24px;display:grid;gap:11px;line-height:1.55;font-size:14px}
+.pack ul li{display:flex;gap:10px}
+.pack ul li::before{content:"";flex:0 0 9px;height:9px;background:var(--accent);margin-top:7px;transition:background .4s}
+.btn{display:inline-block;border:2px solid var(--ink);cursor:pointer;font-family:inherit;font-weight:700;border-radius:14px;padding:15px 22px;font-size:15px;text-align:center;text-decoration:none;background:var(--accent);color:var(--accent-ink);transition:background .4s,color .4s,transform .15s;margin-top:auto}
+.btn:hover{transform:translateY(-2px)}
+.pack.featured .btn{background:var(--paper);color:var(--ink)}
+.order{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,56px);align-items:start}
+form .field{margin-bottom:15px}
+form label{display:block;font-weight:700;font-size:14px;margin-bottom:7px}
+form input,form select,form textarea{width:100%;border:2px solid var(--ink);border-radius:12px;padding:13px 14px;font-family:inherit;font-size:15px;background:#fff;color:var(--ink)}
+form textarea{min-height:96px;resize:vertical}
+.field-row{display:grid;grid-template-columns:1.5fr .7fr;gap:14px}
+.estimate{border:2px dashed var(--ink);border-radius:18px;padding:24px;background:var(--paper2)}
+.estimate h3{margin:0 0 14px;font-family:"Archivo Black",sans-serif;text-transform:uppercase;font-size:17px}
+.estimate .row{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid #cfc6ad;font-size:14px}
+.estimate .row.total{border-bottom:0;font-size:19px;font-weight:700;padding-top:16px}
+.error{color:#a32c12;font-weight:700;font-size:13px;min-height:18px}
+.success-box{display:none;border:2px solid var(--ink);border-radius:20px;padding:28px;background:#e6f2df;box-shadow:8px 8px 0 var(--ink)}
+.success-box.show{display:block}
+.success-box h3{font-family:"Archivo Black",sans-serif;text-transform:uppercase;margin:0 0 10px;font-size:22px}
+.success-box p{line-height:1.65;margin:0 0 8px}
+footer{border-top:2px solid var(--ink);padding:30px 0 44px;color:var(--muted);font-size:13px;line-height:1.7}
+.reveal{opacity:0}
+.estimate.flash{outline:3px solid var(--accent);outline-offset:3px}
+.success-box .btn{margin-top:14px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1}.marquee-track{animation:none}}
+@media(max-width:1000px){.gallery{grid-template-columns:1fr 1fr}.reels{grid-template-columns:1fr 1fr}.packs{grid-template-columns:1fr}.order{grid-template-columns:1fr}}
+@media(max-width:560px){.gallery{grid-template-columns:1fr}.field-row{grid-template-columns:1fr}.reels{gap:12px}.hero h1{font-size:42px}.topnav{gap:14px}.topnav a{font-size:13px}}
+</style>
+<noscript><style>.reveal{opacity:1}</style></noscript>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <div class="brand">DT <span>Conteúdo</span></div>
+    <nav class="topnav" aria-label="Seções">
+      <a href="#galeria">Galeria</a><a href="#reels">Reels</a><a href="#pacotes">Pacotes</a><a href="#pedido">Pedir arte</a>
+    </nav>
+    <span class="demo-tag">Projeto demonstrativo</span>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div class="eyebrow">Artes e Reels para redes sociais</div>
+    <h1 class="display">Seu feed com<br><span class="outline">cara de</span> <span class="hl">empresa</span><br>de verdade.</h1>
+    <p>Posts, carrosséis e Reels pensados para o seu nicho, com identidade visual própria. Troque o nicho abaixo e veja a página inteira mudar de cor e de exemplo.</p>
+  </div>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marquee"></div>
+  </div>
+
+  <section class="wrap" id="galeria">
+    <div class="eyebrow">Portfólio demonstrativo</div>
+    <h2 class="display">Escolha um nicho</h2>
+    <p class="section-sub">As marcas abaixo são fictícias, criadas só para mostrar o estilo de cada arte. Nenhum cliente real aparece nesta página.</p>
+    <div class="niche-bar" role="group" aria-label="Escolher nicho">
+      <button type="button" class="on" data-niche="loja">Loja de roupas</button>
+      <button type="button" data-niche="restaurante">Restaurante</button>
+      <button type="button" data-niche="academia">Academia</button>
+      <button type="button" data-niche="beleza">Beleza</button>
+    </div>
+    <div class="gallery" id="gallery"></div>
+  </section>
+
+  <section class="wrap" style="padding-top:0" id="reels">
+    <div class="eyebrow">Vídeo curto</div>
+    <h2 class="display">Reels que seguram o dedo</h2>
+    <p class="section-sub">Clique em um Reel para simular a reprodução. Na entrega real, cada vídeo vem com legenda grande, capa combinando com o feed e roteiro de gravação simples.</p>
+    <div class="reels" id="reelGrid"></div>
+  </section>
+
+  <section class="wrap" style="padding-top:0" id="pacotes">
+    <div class="eyebrow">Preços</div>
+    <h2 class="display">Pacotes sem letra miúda</h2>
+    <p class="section-sub">Arte simples a partir de R$ 10. Arte bem trabalhada, com foto tratada e composição completa, de R$ 80 a R$ 150. O valor final depende da complexidade e é fechado antes de começar.</p>
+    <div class="packs">
+      <article class="pack reveal">
+        <div class="tag">Avulso</div>
+        <h3>Arte simples</h3>
+        <div class="price">a partir de R$ 10 <small>/ arte</small></div>
+        <ul>
+          <li>Post ou Story com texto e cor da sua marca</li>
+          <li>Entrega em até 1 dia útil</li>
+          <li>1 ajuste de texto incluído</li>
+          <li>Arquivo pronto para publicar</li>
+        </ul>
+        <button class="btn" type="button" data-pack="Arte simples avulsa">Pedir arte simples</button>
+      </article>
+      <article class="pack featured reveal">
+        <div class="tag">Mais pedido</div>
+        <h3>Pacote do mês</h3>
+        <div class="price">R$ 297 <small>/ mês</small></div>
+        <ul>
+          <li>12 artes simples ou 6 trabalhadas</li>
+          <li>4 capas de Reel combinando com o feed</li>
+          <li>Calendário de postagem do mês</li>
+          <li>Legendas prontas para copiar</li>
+        </ul>
+        <button class="btn" type="button" data-pack="Pacote do mês">Pedir pacote do mês</button>
+      </article>
+      <article class="pack reveal">
+        <div class="tag">Completo</div>
+        <h3>Arte trabalhada</h3>
+        <div class="price">R$ 80 a 150 <small>/ arte</small></div>
+        <ul>
+          <li>Composição completa com foto tratada</li>
+          <li>Carrossel de até 5 telas</li>
+          <li>Direção visual exclusiva do nicho</li>
+          <li>2 rodadas de ajuste incluídas</li>
+        </ul>
+        <button class="btn" type="button" data-pack="Arte trabalhada">Pedir arte trabalhada</button>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-top:0" id="pedido">
+    <div class="order">
+      <div>
+        <div class="eyebrow">Pedido simulado</div>
+        <h2 class="display">Monte seu pedido</h2>
+        <p class="section-sub">Preencha e veja a estimativa na hora. Isto é uma simulação: nada é enviado e nenhum pagamento é feito nesta página.</p>
+        <form id="orderForm" novalidate>
+          <div class="field">
+            <label for="bizName">Nome da sua empresa</label>
+            <input id="bizName" type="text" placeholder="Ex.: Loja da Ana">
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="packSelect">O que você quer</label>
+              <select id="packSelect">
+                <option value="simples">Arte simples (desde R$ 10)</option>
+                <option value="trabalhada">Arte trabalhada (R$ 80 a 150)</option>
+                <option value="mensal">Pacote do mês (R$ 297)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="qty">Quantidade de artes</label>
+              <input id="qty" type="number" min="1" max="60" value="4">
+            </div>
+          </div>
+          <div class="field">
+            <label for="idea">Conte a ideia em uma frase</label>
+            <textarea id="idea" placeholder="Ex.: divulgar a promoção de sexta com foto do produto"></textarea>
+          </div>
+          <p class="error" id="formError"></p>
+          <button class="btn" type="submit" style="width:100%">Enviar pedido simulado</button>
+        </form>
+        <div class="success-box" id="successBox" role="status">
+          <h3>Pedido registrado</h3>
+          <p id="successText"></p>
+          <p>Na versão real, você receberia a confirmação no WhatsApp com o valor fechado e o prazo de entrega antes de pagar qualquer coisa.</p>
+          <button class="btn" type="button" id="newOrderBtn">Fazer outro pedido</button>
+        </div>
+      </div>
+      <aside class="estimate" aria-label="Estimativa do pedido">
+        <h3>Estimativa</h3>
+        <div class="row"><span>Item</span><strong id="estItem">Arte simples</strong></div>
+        <div class="row"><span>Quantidade</span><strong id="estQty">4</strong></div>
+        <div class="row"><span>Valor por arte</span><strong id="estUnit">a partir de R$ 10</strong></div>
+        <div class="row total"><span>Total estimado</span><span id="estTotal">a partir de R$ 40</span></div>
+        <p style="color:var(--muted);font-size:13px;line-height:1.65;margin:16px 0 0">O valor final é confirmado depois de ver a ideia e as fotos. Arte simples é texto e cor da marca. Arte trabalhada inclui foto tratada e composição completa.</p>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">DT Conteúdo é uma marca fictícia criada para portfólio. Todas as empresas, preços de exemplo e artes desta página são demonstrativos.</div>
+</footer>
+
+<script>
+const niches = {
+  loja: {
+    accent:"#d94f26", soft:"#f6d9c8", ink:"#ffffff",
+    marquee:["Promoção da semana","Novidades toda sexta","Frete grátis na cidade","Troca fácil"],
+    photo:"https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=900&q=80",
+    arts:[
+      {cls:"a1", kicker:"Coleção nova", big:"Chegou o<br>verão", foot:["Loja Exemplo","@lojaexemplo"], meta:["Post de lançamento","Anuncia a coleção com uma frase só."], chip:"Simples"},
+      {cls:"a2", kicker:"Só até sábado", big:"Blusa básica", price:"R$ 49", foot:["Loja Exemplo","Pix ou cartão"], meta:["Post de oferta","Preço grande, leitura em 1 segundo."], chip:"Simples"},
+      {cls:"a3", kicker:"Dica rápida", big:"3 jeitos de usar a mesma peça", foot:["Salve este post","Loja Exemplo"], meta:["Carrossel de dicas","Conteúdo que o cliente guarda."], chip:"Trabalhada"},
+      {cls:"a4", photo:true, kicker:"Provador", big:"Vestido midi em 4 cores", foot:["Loja Exemplo","Chama no WhatsApp"], meta:["Post com foto","Foto tratada com caixa de texto da marca."], chip:"Trabalhada"},
+      {cls:"a5", kicker:"Clientes", big:"Quem comprou, voltou", foot:["Loja Exemplo","Obrigado pela preferência"], meta:["Post de relacionamento","Agradece sem inventar depoimento."], chip:"Simples"},
+      {cls:"a6", kicker:"Aviso", big:"Domingo<br><em>aberto</em><br>até 13h", foot:["Loja Exemplo","Centro"], meta:["Post de aviso","Horário especial sem poluir o feed."], chip:"Simples"}
+    ],
+    reels:[
+      {hook:"3 peças, 5 looks", cap:"Provador rápido com troca de roupa no corte.", img:"https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=80"},
+      {hook:"Chegou reposição", cap:"Caixa abrindo e peças sendo penduradas.", img:"https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?auto=format&fit=crop&w=700&q=80"},
+      {hook:"O erro que encolhe a roupa", cap:"Dica de lavagem em 20 segundos.", img:"https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=700&q=80"},
+      {hook:"Bastidor da vitrine", cap:"Montagem da vitrine em velocidade acelerada.", img:"https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=700&q=80"}
+    ]
+  },
+  restaurante: {
+    accent:"#1e7a4f", soft:"#d3ecd9", ink:"#ffffff",
+    marquee:["Almoço todo dia","Delivery rápido","Cardápio no WhatsApp","Prato do dia"],
+    photo:"https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=900&q=80",
+    arts:[
+      {cls:"a1", kicker:"Prato do dia", big:"Feijoada<br>da sexta", foot:["Restaurante Exemplo","A partir das 11h"], meta:["Post do prato do dia","Um prato, uma foto, um horário."], chip:"Simples"},
+      {cls:"a2", kicker:"Combo almoço", big:"Prato + suco", price:"R$ 24", foot:["Restaurante Exemplo","Seg a sex"], meta:["Post de combo","Preço fechado ajuda a decidir rápido."], chip:"Simples"},
+      {cls:"a3", kicker:"Cardápio", big:"O que tem hoje no fogão", foot:["Arraste para ver","Restaurante Exemplo"], meta:["Carrossel de cardápio","Uma tela por prato, sem texto miúdo."], chip:"Trabalhada"},
+      {cls:"a4", photo:true, kicker:"Da nossa cozinha", big:"Comida de verdade, todo dia", foot:["Restaurante Exemplo","Peça no WhatsApp"], meta:["Post com foto","Foto do prato com luz natural."], chip:"Trabalhada"},
+      {cls:"a5", kicker:"Delivery", big:"Pediu, chegou quentinho", foot:["Restaurante Exemplo","Entrega no bairro"], meta:["Post de delivery","Reforça o canal de pedido."], chip:"Simples"},
+      {cls:"a6", kicker:"Fim de semana", big:"Sábado tem<br><em>galinhada</em>", foot:["Restaurante Exemplo","Reserve a sua"], meta:["Post de fim de semana","Cria motivo para voltar."], chip:"Simples"}
+    ],
+    reels:[
+      {hook:"O barulho da frigideira", cap:"Som real da cozinha, sem música por cima.", img:"https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=700&q=80"},
+      {hook:"Montando o prato do dia", cap:"Do fogão ao prato em 15 segundos.", img:"https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=700&q=80"},
+      {hook:"3 temperos da casa", cap:"O cozinheiro mostra sem revelar a receita.", img:"https://images.unsplash.com/photo-1466637574441-749b8f19452f?auto=format&fit=crop&w=700&q=80"},
+      {hook:"Chegou a feira", cap:"Ingredientes frescos chegando de manhã.", img:"https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=700&q=80"}
+    ]
+  },
+  academia: {
+    accent:"#2456c8", soft:"#d6e2fb", ink:"#ffffff",
+    marquee:["Primeira aula grátis","Sem taxa de matrícula","Treino acompanhado","Horário estendido"],
+    photo:"https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=900&q=80",
+    arts:[
+      {cls:"a1", kicker:"Comece hoje", big:"Primeira<br>aula grátis", foot:["Academia Exemplo","Agende no WhatsApp"], meta:["Post de captação","Oferta clara para quem está em dúvida."], chip:"Simples"},
+      {cls:"a2", kicker:"Plano mensal", big:"Treino livre", price:"R$ 89", foot:["Academia Exemplo","Sem fidelidade"], meta:["Post de plano","Preço e condição na mesma arte."], chip:"Simples"},
+      {cls:"a3", kicker:"Treino", big:"5 exercícios para começar", foot:["Salve e treine","Academia Exemplo"], meta:["Carrossel de treino","Conteúdo útil que circula no bairro."], chip:"Trabalhada"},
+      {cls:"a4", photo:true, kicker:"Nosso espaço", big:"Equipamento novo, espaço amplo", foot:["Academia Exemplo","Venha conhecer"], meta:["Post com foto","Mostra a estrutura sem exagero."], chip:"Trabalhada"},
+      {cls:"a5", kicker:"Rotina", big:"Constância vence motivação", foot:["Academia Exemplo","Um dia de cada vez"], meta:["Post de motivação","Frase curta com a cara da marca."], chip:"Simples"},
+      {cls:"a6", kicker:"Horário", big:"Aberto<br><em>domingo</em><br>de manhã", foot:["Academia Exemplo","7h às 12h"], meta:["Post de horário","Aviso direto para o aluno."], chip:"Simples"}
+    ],
+    reels:[
+      {hook:"Seu primeiro treino", cap:"O que acontece na aula experimental.", img:"https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=700&q=80"},
+      {hook:"Postura certa no agachamento", cap:"Correção simples em 20 segundos.", img:"https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=700&q=80"},
+      {hook:"5h da manhã aqui", cap:"A academia acordando com a primeira turma.", img:"https://images.unsplash.com/photo-1571902943202-507ec2618e8f?auto=format&fit=crop&w=700&q=80"},
+      {hook:"Alongamento de 2 minutos", cap:"Para fazer em casa depois do trabalho.", img:"https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=700&q=80"}
+    ]
+  },
+  beleza: {
+    accent:"#a8326e", soft:"#f7dcea", ink:"#ffffff",
+    marquee:["Agende seu horário","Escova e hidratação","Unhas da semana","Pacotes mensais"],
+    photo:"https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=900&q=80",
+    arts:[
+      {cls:"a1", kicker:"Agenda aberta", big:"Horários<br>da semana", foot:["Salão Exemplo","Chama no WhatsApp"], meta:["Post de agenda","Preenche os horários vagos."], chip:"Simples"},
+      {cls:"a2", kicker:"Promoção", big:"Escova + hidratação", price:"R$ 69", foot:["Salão Exemplo","Ter a qui"], meta:["Post de promoção","Combo com preço fechado."], chip:"Simples"},
+      {cls:"a3", kicker:"Cuidados", big:"Como fazer a escova durar", foot:["Arraste e aprenda","Salão Exemplo"], meta:["Carrossel de cuidados","Dica que posiciona o salão."], chip:"Trabalhada"},
+      {cls:"a4", photo:true, kicker:"Nosso trabalho", big:"Cabelo tratado, brilho natural", foot:["Salão Exemplo","Agende o seu"], meta:["Post com foto","Resultado real, sem filtro pesado."], chip:"Trabalhada"},
+      {cls:"a5", kicker:"Unhas", big:"A cor da semana chegou", foot:["Salão Exemplo","Escolha a sua"], meta:["Post de novidade","Mostra a tendência do momento."], chip:"Simples"},
+      {cls:"a6", kicker:"Pacote", big:"Mês todo<br><em>cuidada</em>", foot:["Salão Exemplo","4 sessões"], meta:["Post de pacote","Fideliza quem já é cliente."], chip:"Simples"}
+    ],
+    reels:[
+      {hook:"Antes e depois da hidratação", cap:"Resultado no mesmo ângulo de câmera.", img:"https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=700&q=80"},
+      {hook:"3 erros que ressecam o cabelo", cap:"Dica rápida da profissional.", img:"https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=700&q=80"},
+      {hook:"Bastidor do salão", cap:"Preparação antes da primeira cliente.", img:"https://images.unsplash.com/photo-1600948836101-f9ffda59d250?auto=format&fit=crop&w=700&q=80"},
+      {hook:"Unha da semana em 30s", cap:"Esmaltação acelerada com a cor nova.", img:"https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=700&q=80"}
+    ]
+  }
+};
+
+function renderNiche(key){
+  const n = niches[key];
+  document.documentElement.style.setProperty("--accent", n.accent);
+  document.documentElement.style.setProperty("--accent-soft", n.soft);
+  document.documentElement.style.setProperty("--accent-ink", n.ink);
+
+  const items = n.marquee.map(t => `<span>${t} <i>•</i></span>`).join("");
+  document.getElementById("marquee").innerHTML = items + items;
+
+  document.getElementById("gallery").innerHTML = n.arts.map(a => `
+    <article class="art">
+      <div class="art-canvas ${a.cls}">
+        ${a.cls==="a1" ? '<div class="circle"></div>' : ""}
+        ${a.cls==="a3" ? '<div class="stripes"></div>' : ""}
+        ${a.cls==="a5" ? '<div class="dots"></div>' : ""}
+        ${a.photo ? `<img class="photo" src="${n.photo}" alt="Foto ilustrativa do nicho" loading="lazy" onerror="this.remove()">` : ""}
+        ${a.photo ? `
+          <div class="kicker" style="position:relative;background:var(--paper);border:2px solid var(--ink);align-self:flex-start;padding:6px 10px;border-radius:99px">${a.kicker}</div>
+          <div class="overlay"><div class="big">${a.big}</div>
+          <div class="foot" style="margin-top:12px"><span>${a.foot[0]}</span><span>${a.foot[1]}</span></div></div>`
+        : `
+          <div class="kicker">${a.kicker}</div>
+          <div>
+            <div class="big">${a.big}</div>
+            ${a.price ? `<div class="price">${a.price}</div>` : ""}
+          </div>
+          <div class="foot"><span>${a.foot[0]}</span><span>${a.foot[1]}</span></div>`}
+      </div>
+      <div class="art-meta">
+        <div><strong>${a.meta[0]}</strong><small>${a.meta[1]}</small></div>
+        <span class="chip">${a.chip}</span>
+      </div>
+    </article>`).join("");
+
+  document.getElementById("reelGrid").innerHTML = n.reels.map(r => `
+    <button type="button" class="reel" aria-label="Simular Reel: ${r.hook}">
+      <div class="reel-screen">
+        <img src="${r.img}" alt="" loading="lazy" onerror="this.remove()">
+        <div class="shade"></div>
+        <span class="play">▶</span>
+        <div class="hook">${r.hook}</div>
+        <div class="cap">${r.cap}</div>
+        <span class="bar"></span>
+      </div>
+      <div class="reel-meta"><strong>${r.hook}</strong>Toque para simular a reprodução.</div>
+    </button>`).join("");
+
+  document.querySelectorAll(".reel").forEach(reel => {
+    reel.setAttribute("aria-pressed", "false");
+    reel.addEventListener("click", () => {
+      const wasPlaying = reel.classList.contains("playing");
+      document.querySelectorAll(".reel").forEach(r => {
+        clearTimeout(r._reelTimer);
+        r.classList.remove("playing");
+        r.setAttribute("aria-pressed", "false");
+        r.querySelector(".play").textContent = "▶";
+        const meta = r.querySelector(".reel-meta");
+        if(meta) meta.lastChild.textContent = "Toque para simular a reprodução.";
+      });
+      if(!wasPlaying){
+        void reel.offsetWidth;
+        reel.classList.add("playing");
+        reel.setAttribute("aria-pressed", "true");
+        reel.querySelector(".play").textContent = "❚❚";
+        const meta = reel.querySelector(".reel-meta");
+        if(meta) meta.lastChild.textContent = "Reproduzindo a simulação. Toque para pausar.";
+        reel._reelTimer = setTimeout(() => {
+          reel.classList.remove("playing");
+          reel.setAttribute("aria-pressed", "false");
+          reel.querySelector(".play").textContent = "▶";
+          if(meta) meta.lastChild.textContent = "Simulação concluída. Toque para ver de novo.";
+        }, 6000);
+      }
+    });
+  });
+
+  if(window.gsap){
+    gsap.fromTo("#gallery .art", {y:24, opacity:0}, {y:0, opacity:1, duration:.55, stagger:.07, ease:"power2.out"});
+    gsap.fromTo("#reelGrid .reel", {y:24, opacity:0}, {y:0, opacity:1, duration:.55, stagger:.07, ease:"power2.out"});
+  }
+}
+document.querySelectorAll("[data-niche]").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll("[data-niche]").forEach(x => { x.classList.remove("on"); x.setAttribute("aria-pressed","false"); });
+  b.classList.add("on"); b.setAttribute("aria-pressed","true");
+  renderNiche(b.dataset.niche);
+}));
+renderNiche("loja");
+
+const packInfo = {
+  simples:{label:"Arte simples", unit:"a partir de R$ 10", total:q => "a partir de R$ " + (10*q).toLocaleString("pt-BR")},
+  trabalhada:{label:"Arte trabalhada", unit:"R$ 80 a R$ 150", total:q => "R$ " + (80*q).toLocaleString("pt-BR") + " a R$ " + (150*q).toLocaleString("pt-BR")},
+  mensal:{label:"Pacote do mês", unit:"R$ 297 por mês", total:() => "R$ 297 por mês"}
+};
+function updateEstimate(){
+  const type = document.getElementById("packSelect").value;
+  const qty = Math.max(1, Math.min(60, parseInt(document.getElementById("qty").value || "1", 10)));
+  const info = packInfo[type];
+  document.getElementById("estItem").textContent = info.label;
+  document.getElementById("estQty").textContent = type === "mensal" ? "pacote fechado" : qty;
+  document.getElementById("estUnit").textContent = info.unit;
+  document.getElementById("estTotal").textContent = info.total(qty);
+  document.getElementById("qty").disabled = type === "mensal";
+}
+document.getElementById("packSelect").addEventListener("change", updateEstimate);
+document.getElementById("qty").addEventListener("input", updateEstimate);
+updateEstimate();
+
+document.querySelectorAll("[data-pack]").forEach(b => b.addEventListener("click", () => {
+  const map = {"Arte simples avulsa":"simples","Pacote do mês":"mensal","Arte trabalhada":"trabalhada"};
+  document.getElementById("packSelect").value = map[b.dataset.pack] || "simples";
+  updateEstimate();
+  document.getElementById("pedido").scrollIntoView({behavior:"smooth"});
+  const est = document.querySelector(".estimate");
+  est.classList.add("flash");
+  setTimeout(() => est.classList.remove("flash"), 1600);
+  setTimeout(() => document.getElementById("bizName").focus({preventScroll:true}), 650);
+}));
+
+document.getElementById("orderForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const name = document.getElementById("bizName").value.trim();
+  const idea = document.getElementById("idea").value.trim();
+  const error = document.getElementById("formError");
+  if(name.length < 2){ error.textContent = "Informe o nome da sua empresa."; document.getElementById("bizName").focus({preventScroll:true}); return; }
+  if(idea.length < 8){ error.textContent = "Conte a ideia em uma frase um pouco mais completa."; document.getElementById("idea").focus({preventScroll:true}); return; }
+  const qtyInput = document.getElementById("qty");
+  const qtyVal = parseInt(qtyInput.value, 10);
+  if(document.getElementById("packSelect").value !== "mensal" && !(qtyVal >= 1 && qtyVal <= 60)){
+    error.textContent = "Informe uma quantidade de artes entre 1 e 60."; qtyInput.focus({preventScroll:true}); return;
+  }
+  error.textContent = "";
+  const type = document.getElementById("packSelect").value;
+  const total = document.getElementById("estTotal").textContent;
+  const protocol = "DT" + Math.floor(1000 + Math.random()*9000);
+  const qtyText = type === "mensal" ? "pacote fechado" : qtyVal + (qtyVal === 1 ? " arte" : " artes");
+  document.getElementById("successText").textContent =
+    name + ", seu pedido simulado de " + packInfo[type].label.toLowerCase() + " (" + qtyText +
+    ") foi registrado com o protocolo " + protocol + ". Estimativa: " + total + ". Ideia anotada: " + idea;
+  const box = document.getElementById("successBox");
+  box.classList.add("show");
+  box.scrollIntoView({behavior:"smooth", block:"center"});
+  if(window.gsap) gsap.from(box, {y:18, opacity:0, duration:.5, ease:"power2.out"});
+});
+document.getElementById("newOrderBtn").addEventListener("click", () => {
+  document.getElementById("orderForm").reset();
+  document.getElementById("qty").value = 4;
+  updateEstimate();
+  document.getElementById("successBox").classList.remove("show");
+  document.getElementById("formError").textContent = "";
+  document.getElementById("bizName").focus({preventScroll:true});
+});
+
+if(window.gsap && window.ScrollTrigger){
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.from(".hero h1", {y:40, opacity:0, duration:.9, ease:"power3.out"});
+  gsap.utils.toArray(".reveal").forEach(el => {
+    gsap.fromTo(el,{y:30,opacity:0},{y:0,opacity:1,duration:.7,ease:"power2.out",
+      scrollTrigger:{trigger:el,start:"top 90%"}});
+  });
+} else {
+  document.querySelectorAll(".reveal").forEach(el => el.style.opacity = 1);
+}
+</script>
+</body>
+</html>
